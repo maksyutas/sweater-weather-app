@@ -1,5 +1,8 @@
 package entity.user;
 
+/**
+ * Manages the authentication state of the current user session.
+ */
 public class UserSession {
 
   private String currentUsername;

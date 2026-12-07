@@ -4,7 +4,7 @@ import interface_adapter.ViewModel;
 import interface_adapter.ViewNames;
 
 /**
- * screen updates when something changes
+ * screen updates when something changes.
  */
 public class WelcomeViewModel extends ViewModel<WelcomeState> {
 

@@ -62,7 +62,7 @@ public class WelcomeView extends JPanel implements PropertyChangeListener {
     setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
     setBorder(BorderFactory.createEmptyBorder(32, 40, 32, 40));
 
-    Color lightest = Color.decode("#fffcfd");
+    final Color lightest = Color.decode("#fffcfd");
     Color darkest = Color.decode("#d45776");
 
     temperatureLabel.setForeground(darkest);
