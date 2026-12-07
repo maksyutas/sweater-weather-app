@@ -103,6 +103,11 @@ public class AppBuilder {
   private final PasswordHasher passwordHasher = new SecurePasswordHasher();
   private final CachingWeatherData weatherCache = new CachingWeatherData(new OpenWeatherData());
 
+  /**
+   * Creates and registers the sign up view.
+   *
+   * @return this application builder
+   */
   public AppBuilder addSignUpView() {
     signUpViewModel = new SignUpViewModel();
     signUpView = new SignUpView(signUpViewModel);
@@ -117,6 +122,11 @@ public class AppBuilder {
     return this;
   }
 
+  /**
+   * Configures the sign up use case and connects its components.
+   *
+   * @return this application builder
+   */
   public AppBuilder addSignUpUseCase() {
     final SignUpOutputBoundary presenter = new SignUpPresenter(signUpViewModel, viewManagerModel);
     final SignUpInputBoundary interactor = new SignUpInteractor(userDatabase, presenter,
@@ -132,6 +142,11 @@ public class AppBuilder {
   private LoginViewModel loginViewModel;
   private LoginView loginView;
 
+  /**
+   * Creates and registers the login view.
+   *
+   * @return this application builder
+   */
   public AppBuilder addLoginView() {
     loginViewModel = new LoginViewModel();
     loginView = new LoginView(loginViewModel);
@@ -146,6 +161,11 @@ public class AppBuilder {
     return this;
   }
 
+  /**
+   * Configures the login use case and connects its components.
+   *
+   * @return this application builder
+   */
   public AppBuilder addLoginUseCase() {
     final LoginOutputBoundary presenter = new LoginPresenter(loginViewModel, viewManagerModel);
     final LoginInputBoundary interactor = new LoginInteractor(userDatabase, presenter,
@@ -157,12 +177,18 @@ public class AppBuilder {
     return this;
   }
 
+
   //profile screen
   private ProfileViewModel profileViewModel;
   private ProfileView profileView;
 
   private final UserSession userSession = new UserSession();
 
+  /**
+   * Creates and registers the profile view.
+   *
+   * @return this application builder
+   */
   public AppBuilder addProfileView() {
     profileViewModel = new ProfileViewModel();
     profileView = new ProfileView(profileViewModel);
@@ -177,6 +203,11 @@ public class AppBuilder {
     return this;
   }
 
+  /**
+   * Configures the profile management use case and connects its components.
+   *
+   * @return this application builder
+   */
   public AppBuilder addProfileUseCase() {
     final ProfileOutputBoundary presenter = new ProfilePresenter(profileViewModel,
         viewManagerModel);
@@ -187,7 +218,8 @@ public class AppBuilder {
     profileView.setProfileController(controller);
 
     profileView.addHierarchyListener(event -> {
-      if ((event.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0 &&
+      if ((event.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0
+              &&
           profileView.isShowing()) {
         controller.loadProfile();
       }
@@ -196,11 +228,17 @@ public class AppBuilder {
     return this;
   }
 
+
   //     welcome screen
   private WelcomeViewModel welcomeViewModel;
   private WelcomeView welcomeView;
   private WelcomeController welcomeController;
 
+  /**
+   * Creates and registers the welcome view.
+   *
+   * @return this application builder
+   */
   public AppBuilder addWelcomeView() {
     welcomeViewModel = new WelcomeViewModel();
     welcomeView = new WelcomeView(welcomeViewModel);
@@ -213,8 +251,8 @@ public class AppBuilder {
 
     // every time the welcome screen appears, load the user's name + weather
     welcomeView.addHierarchyListener(event -> {
-      if ((event.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0 &&
-          welcomeView.isShowing()) {
+      if ((event.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0
+              && welcomeView.isShowing()) {
         welcomeController.loadHome();
       }
     });
@@ -229,6 +267,11 @@ public class AppBuilder {
   private AddClothingViewModel addClothingViewModel;
   private AddClothingView addClothingView;
 
+  /**
+   * Creates and registers the add clothing view.
+   *
+   * @return this application builder
+   */
   public AppBuilder addAddClothingView() {
     addClothingViewModel = new AddClothingViewModel();
     addClothingView = new AddClothingView(addClothingViewModel);
@@ -237,10 +280,16 @@ public class AppBuilder {
   }
 
   /**
-   * Connects Add Clothing's controller, interactor and presenter (call after addAddClothingView)
+   * Connects Add Clothing's controller, interactor and presenter (call after addAddClothingView).
+   *
    */
   private final ClosetData closetData = new ClosetData(userSession);
 
+  /**
+   * Configures the add clothing use case and connects its components.
+   *
+   * @return this application builder
+   */
   public AppBuilder addAddClothingUseCase() {
     final AddClothingOutputBoundary presenter = new AddClothingPresenter(addClothingViewModel,
         viewManagerModel);
@@ -256,6 +305,11 @@ public class AppBuilder {
 
 
   // questionnaire
+  /**
+   * Creates and registers the questionnaire view.
+   *
+   * @return this application builder
+   */
   public AppBuilder addQuestionnaireView() {
     final QuestionnaireViewModel viewModel = new QuestionnaireViewModel();
     final QuestionnaireOutputBoundary presenter = new QuestionnairePresenter(viewModel,
@@ -275,6 +329,11 @@ public class AppBuilder {
 
   private GeneratedOutfitViewModel generatedOutfitViewModel;
 
+  /**
+   * Creates and registers the generated outfit results view.
+   *
+   * @return this application builder
+   */
   public AppBuilder addGeneratedOutfitResultsView() {
     generatedOutfitViewModel = new GeneratedOutfitViewModel();
     final GeneratedOutfitView resultsView = new GeneratedOutfitView(generatedOutfitViewModel);
@@ -285,6 +344,11 @@ public class AppBuilder {
     return this;
   }
 
+  /**
+   * Configures the outfit generation use case and connects its components.
+   *
+   * @return this application builder
+   */
   public AppBuilder addAlgorithmUseCase() {
     if (generatedOutfitViewModel == null) {
       generatedOutfitViewModel = new GeneratedOutfitViewModel();
@@ -309,6 +373,11 @@ public class AppBuilder {
     return this;
   }
 
+  /**
+   * Creates and registers the closet view.
+   *
+   * @return this application builder
+   */
   public AppBuilder addViewClosetView() {
     final BrowseClosetViewModel viewModel = new BrowseClosetViewModel();
     final ClosetView view = new ClosetView(viewModel);
@@ -322,7 +391,8 @@ public class AppBuilder {
     view.setNavigationController(welcomeController);
 
     view.addHierarchyListener(event -> {
-      if ((event.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0 && view.isShowing()) {
+      if ((event.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0
+              && view.isShowing()) {
         controller.execute(BrowseClosetController.ALL);
       }
     });
@@ -332,7 +402,11 @@ public class AppBuilder {
     return this;
   }
 
-
+  /**
+   * Builds the application and returns its main window.
+   *
+   * @return the main application frame
+   */
   // for everyone so dont change it!
   public JFrame build() {
     final JFrame frame = new JFrame("Sweater Weather");

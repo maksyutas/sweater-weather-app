@@ -185,7 +185,9 @@ public class RangeSlider extends JComponent {
 
   @Override
   public Dimension getPreferredSize() {
-    return new Dimension(SIDE_MARGIN * 2 + (stopCount - 1) * STOP_SPACING, LABEL_TOP + LABEL_HEIGHT + 4);
+    return new Dimension(
+            SIDE_MARGIN * 2 + (stopCount - 1) * STOP_SPACING,
+            LABEL_TOP + LABEL_HEIGHT + 4);
   }
 
   /**
@@ -218,7 +220,11 @@ public class RangeSlider extends JComponent {
     g.setStroke(new BasicStroke(1));
     g.setColor(THUMB_BORDER);
     for (int i = 0; i < stopCount; i++) {
-      g.drawLine(stopX(i), TRACK_Y + THUMB_RADIUS + 1, stopX(i), TRACK_Y + THUMB_RADIUS + 1 + TICK_HEIGHT);
+      g.drawLine(
+              stopX(i),
+              TRACK_Y + THUMB_RADIUS + 1,
+              stopX(i),
+              TRACK_Y + THUMB_RADIUS + 1 + TICK_HEIGHT);
     }
 
     drawThumb(g, stopX(low), hasFocus() && !movingHigh);
