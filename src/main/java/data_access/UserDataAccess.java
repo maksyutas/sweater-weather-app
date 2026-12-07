@@ -14,8 +14,15 @@ import use_case.profile.ProfileAccessInterface;
 import use_case.sign_up.SignUpAccessInterface;
 import use_case.welcome.WelcomeUserDataAccessInterface;
 
-public class UserDataAccess implements SignUpAccessInterface, LoginAccessInterface, ProfileAccessInterface,
-    WelcomeUserDataAccessInterface, AlgorithmUserDataAccessInterface {
+/**
+ * Manages the persistence and retrieval of registered user accounts.
+ */
+public class UserDataAccess implements
+        SignUpAccessInterface,
+        LoginAccessInterface,
+        ProfileAccessInterface,
+        WelcomeUserDataAccessInterface,
+        AlgorithmUserDataAccessInterface {
   private static final String DEFAULT_FILE = "data/users.json";
   private final Path jsonFile;
   private final Map<String, User> users = new HashMap<>();
