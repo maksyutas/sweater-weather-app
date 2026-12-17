@@ -1,7 +1,11 @@
 import entity.Category;
 import entity.ClothingItem;
 import org.junit.jupiter.api.Test;
-import use_case.browse_closet.*;
+import use_case.browse_closet.BrowseClosetFilter;
+import use_case.browse_closet.BrowseClosetInputData;
+import use_case.browse_closet.BrowseClosetInteractor;
+import use_case.browse_closet.BrowseClosetOutputData;
+import use_case.browse_closet.ClosetItemData;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
