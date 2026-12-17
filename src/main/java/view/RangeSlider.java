@@ -1,9 +1,11 @@
 package view;
 
-import javax.swing.*;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
-import java.awt.*;
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.awt.event.KeyAdapter;
@@ -12,6 +14,11 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.SwingConstants;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 
 /**
  * A slider with two handles that picks a range of evenly spaced stops
@@ -178,7 +185,9 @@ public class RangeSlider extends JComponent {
 
   @Override
   public Dimension getPreferredSize() {
-    return new Dimension(SIDE_MARGIN * 2 + (stopCount - 1) * STOP_SPACING, LABEL_TOP + LABEL_HEIGHT + 4);
+    return new Dimension(
+            SIDE_MARGIN * 2 + (stopCount - 1) * STOP_SPACING,
+            LABEL_TOP + LABEL_HEIGHT + 4);
   }
 
   /**
@@ -211,7 +220,11 @@ public class RangeSlider extends JComponent {
     g.setStroke(new BasicStroke(1));
     g.setColor(THUMB_BORDER);
     for (int i = 0; i < stopCount; i++) {
-      g.drawLine(stopX(i), TRACK_Y + THUMB_RADIUS + 1, stopX(i), TRACK_Y + THUMB_RADIUS + 1 + TICK_HEIGHT);
+      g.drawLine(
+              stopX(i),
+              TRACK_Y + THUMB_RADIUS + 1,
+              stopX(i),
+              TRACK_Y + THUMB_RADIUS + 1 + TICK_HEIGHT);
     }
 
     drawThumb(g, stopX(low), hasFocus() && !movingHigh);

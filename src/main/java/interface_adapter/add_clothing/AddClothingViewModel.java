@@ -4,7 +4,6 @@ import entity.Category;
 import entity.ClothingOptions;
 import interface_adapter.ViewModel;
 import interface_adapter.ViewNames;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;

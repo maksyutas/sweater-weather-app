@@ -3,14 +3,30 @@ package view;
 import interface_adapter.SignUp.SignUpController;
 import interface_adapter.SignUp.SignUpState;
 import interface_adapter.SignUp.SignUpViewModel;
-
-import javax.swing.*;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.Image;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.Arrays;
 import java.util.Objects;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
 
+/**
+ * Displays the registration interface and collects new user information.
+ */
 public class SignUpView extends JPanel implements PropertyChangeListener {
   private final SignUpViewModel signUpViewModel;
   private SignUpController signUpController;
@@ -29,7 +45,13 @@ public class SignUpView extends JPanel implements PropertyChangeListener {
   private final Color darkest = Color.decode("#d45776");
   private final Color lightest = Color.decode("#fffcfd");
 
-  public SignUpView(SignUpViewModel signUpViewModel) {
+  /**
+   * Constructs the sign up view.
+   *
+   * @param signUpViewModel the view model containing the registration state
+   */
+  public SignUpView(
+          SignUpViewModel signUpViewModel) {
     this.signUpViewModel = signUpViewModel;
     this.signUpViewModel.addPropertyChangeListener(this);
 

@@ -1,5 +1,8 @@
 package entity.user;
 
+/**
+ * Represents a registered user and their account information.
+ */
 public class User {
   private String id;
   private String username;
@@ -8,7 +11,22 @@ public class User {
   private String zipCode;
   private String countryCode;
 
-  public User(String id, String username, String passwordH, String name, String zipCode, String countryCode) {
+  /**
+   * Constructs a user with account credentials and profile information.
+   *
+   * @param id the unique user identifier
+   * @param username the user's username
+   * @param passwordH the hashed password
+   * @param name the user's name
+   * @param zipCode the user's postal code
+   * @param countryCode the user's country code
+   */
+  public User(String id,
+              String username,
+              String passwordH,
+              String name,
+              String zipCode,
+              String countryCode) {
     this.id = id;
     this.username = username;
     this.passwordH = passwordH;

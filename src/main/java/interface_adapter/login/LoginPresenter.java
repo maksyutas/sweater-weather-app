@@ -5,6 +5,9 @@ import interface_adapter.ViewNames;
 import use_case.login.LoginOutputBoundary;
 import use_case.login.LoginOutputData;
 
+/**
+ * Presents login results and manages view navigation.
+ */
 public class LoginPresenter implements LoginOutputBoundary {
   private final LoginViewModel loginViewModel;
   private final ViewManagerModel viewManagerModel;
@@ -24,6 +27,10 @@ public class LoginPresenter implements LoginOutputBoundary {
 
     viewManagerModel.setState(ViewNames.WELCOME);
     viewManagerModel.firePropertyChanged();
+
+    loginViewModel.setState(state);
+    loginViewModel.firePropertyChanged();
+
   }
 
   @Override

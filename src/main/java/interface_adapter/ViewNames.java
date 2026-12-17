@@ -1,5 +1,8 @@
 package interface_adapter;
 
+/**
+ * Defines the names used to identify application views.
+ */
 public class ViewNames {
   public static final String LOGIN = "login";
   public static final String SIGN_UP = "sign up";

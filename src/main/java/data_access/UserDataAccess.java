@@ -1,6 +1,12 @@
 package data_access;
 
 import entity.user.User;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.HashMap;
+import java.util.Map;
 import org.json.JSONObject;
 import use_case.algorithm.AlgorithmUserDataAccessInterface;
 import use_case.login.LoginAccessInterface;
@@ -8,15 +14,15 @@ import use_case.profile.ProfileAccessInterface;
 import use_case.sign_up.SignUpAccessInterface;
 import use_case.welcome.WelcomeUserDataAccessInterface;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.HashMap;
-import java.util.Map;
-
-public class UserDataAccess implements SignUpAccessInterface, LoginAccessInterface, ProfileAccessInterface,
-    WelcomeUserDataAccessInterface, AlgorithmUserDataAccessInterface {
+/**
+ * Manages the persistence and retrieval of registered user accounts.
+ */
+public class UserDataAccess implements
+        SignUpAccessInterface,
+        LoginAccessInterface,
+        ProfileAccessInterface,
+        WelcomeUserDataAccessInterface,
+        AlgorithmUserDataAccessInterface {
   private static final String DEFAULT_FILE = "data/users.json";
   private final Path jsonFile;
   private final Map<String, User> users = new HashMap<>();

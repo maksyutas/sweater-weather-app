@@ -1,14 +1,16 @@
 package data_access;
 
-import use_case.sign_up.PasswordHasher;
-
-import javax.crypto.SecretKeyFactory;
-import javax.crypto.spec.PBEKeySpec;
 import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.Base64;
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.PBEKeySpec;
+import use_case.sign_up.PasswordHasher;
 
+/**
+ * Provides secure password hashing and verification using PBKDF2.
+ */
 public class SecurePasswordHasher implements PasswordHasher {
 
   private static final int ITERATIONS = 600000;
@@ -33,7 +35,9 @@ public class SecurePasswordHasher implements PasswordHasher {
 
       byte[] hash = factory.generateSecret(spec).getEncoded();
 
-      return ITERATIONS + ":" + Base64.getEncoder().encodeToString(salt) + ":" + Base64.getEncoder().encodeToString(hash);
+      return ITERATIONS + ":"
+              + Base64.getEncoder().encodeToString(salt) + ":"
+              + Base64.getEncoder().encodeToString(hash);
 
     } catch (GeneralSecurityException e) {
       throw new IllegalStateException("Password hashing failed.", e);

@@ -2,7 +2,6 @@ package use_case.add_clothing;
 
 import entity.Category;
 import entity.ClothingItem;
-
 import java.io.IOException;
 import java.util.List;
 

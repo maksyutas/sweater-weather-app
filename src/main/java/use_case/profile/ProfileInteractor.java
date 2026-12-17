@@ -2,20 +2,37 @@ package use_case.profile;
 
 import entity.user.User;
 import entity.user.UserSession;
-
 import java.util.Locale;
+import use_case.sign_up.LocationValidator;
 
 
+/**
+ * Handles profile retrieval, profile updates and logout.
+ */
 public class ProfileInteractor implements ProfileInputBoundary {
 
   private final ProfileAccessInterface userDatabase;
   private final ProfileOutputBoundary presenter;
   private final UserSession userSession;
+  private final LocationValidator locationValidator;
 
-  public ProfileInteractor(ProfileAccessInterface userDatabase, ProfileOutputBoundary presenter, UserSession userSession) {
+  /**
+   * Constructs the profile interactor.
+   *
+   * @param userDatabase the profile data access interface
+   * @param presenter the profile output boundary
+   * @param userSession the current user session
+   * @param locationValidator the location validation service
+   */
+  public ProfileInteractor(
+          ProfileAccessInterface userDatabase,
+          ProfileOutputBoundary presenter,
+          UserSession userSession,
+          LocationValidator locationValidator) {
     this.userDatabase = userDatabase;
     this.presenter = presenter;
     this.userSession = userSession;
+    this.locationValidator = locationValidator;
 
   }
 
@@ -46,9 +63,19 @@ public class ProfileInteractor implements ProfileInputBoundary {
     String zipCode = inputData.getZipCode();
     String countryCode = inputData.getCountryCode();
 
-    if (name == null || name.isBlank() || zipCode == null || zipCode.isBlank() || countryCode == null || countryCode.isBlank()) {
+    if (name == null || name.isBlank()
+            || zipCode == null || zipCode.isBlank() || countryCode == null
+            || countryCode.isBlank()) {
       presenter.prepareFailView("Please complete all required fields.");
 
+      return;
+    }
+
+    if (zipCode.strip().codePoints().anyMatch(
+        c -> Character.isWhitespace(c)
+            || Character.isSpaceChar(c))) {
+
+      presenter.prepareFailView("Invalid postal code.");
       return;
     }
 
@@ -56,6 +83,9 @@ public class ProfileInteractor implements ProfileInputBoundary {
       presenter.prepareFailView("Invalid country code.");
       return;
     }
+    name = name.strip();
+    zipCode = zipCode.strip().toUpperCase(Locale.ROOT);
+    countryCode = countryCode.strip().toUpperCase(Locale.ROOT);
 
     User currentUser = userDatabase.getUser(userSession.getCurrentUsername());
 
@@ -64,7 +94,18 @@ public class ProfileInteractor implements ProfileInputBoundary {
       return;
     }
 
-    User updateUser = new User(currentUser.getId(), currentUser.getUsername(), currentUser.getPasswordH(), name.strip(), zipCode.strip().toUpperCase(Locale.ROOT), countryCode.strip().toUpperCase(Locale.ROOT));
+    if (!locationValidator.isValidCode(zipCode, countryCode)) {
+      presenter.prepareFailView("Unable to verify location.");
+      return;
+    }
+
+    User updateUser = new User(
+            currentUser.getId(),
+            currentUser.getUsername(),
+            currentUser.getPasswordH(),
+            name,
+            zipCode,
+            countryCode);
 
     try {
       userDatabase.save(updateUser);
@@ -83,8 +124,11 @@ public class ProfileInteractor implements ProfileInputBoundary {
   }
 
   private ProfileOutputData createOutputData(User user) {
-    return new ProfileOutputData(user.getUsername(), user.getName(), user.getZipCode(), user.getCountryCode());
+    return new ProfileOutputData(
+            user.getUsername(),
+            user.getName(),
+            user.getZipCode(),
+            user.getCountryCode());
   }
-
 
 }
